@@ -99,6 +99,7 @@ const spell: Spell = {
 };
 
 function add(unit: Unit.IUnit, underworld: Underworld, prediction: boolean, quantity: number = 1, extra?: { [key: string]: any }) {
+    //floatingText({ coords: unit, text: `${i18n('Burn')}`, style: { fill: '#c05a0dff' } });
     if (unit.modifiers[flammableId] && !prediction) {
         const flammableStacks = unit.modifiers[flammableId].quantity;
         quantity = quantity * (flammableStacks + 1);

@@ -9,7 +9,7 @@ import type Underworld from "./Underworld";
 import { burnCardId } from "./cards/burn";
 import { suffocateCardId } from "./cards/suffocate";
 import { id } from "./cards/blood_curse";
-
+import floatingText from './graphics/FloatingText';
 // sourceUnit is the unit that caused 'entity' to fall in liquid
 export function doLiquidEffect(underworld: Underworld, unit: IUnit, prediction: boolean, sourceUnit?: IUnit) {
   if (!underworld.lastLevelCreated) {
@@ -39,6 +39,10 @@ export function doLiquidEffect(underworld: Underworld, unit: IUnit, prediction: 
   }[underworld.lastLevelCreated.biome];
   if (curse) {
     addModifier(unit, curse, underworld, prediction);
+    floatingText({
+      coords: unit, text: `${curse}`,
+      style: { fill: '#e2e2e2b9' },
+    });
   }
   // Trigger in liquid events
   const events = [...unit.events, ...underworld.events];
